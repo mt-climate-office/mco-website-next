@@ -5,7 +5,7 @@
 // snippets/head.html, re-vendor anti-flash.inline.js and public/mco-logo.png
 // from the same tag, and run `npm run check:kit`. CI fails on any mismatch.
 
-export const KIT_VERSION = '1.3.0';
+export const KIT_VERSION = '1.5.0';
 
 const KIT_BASE = `https://cdn.jsdelivr.net/gh/mt-climate-office/mco-web-style@${KIT_VERSION}/`;
 
@@ -30,7 +30,7 @@ export const kit = (path: string): string => KIT_BASE + path;
  */
 export const KIT_SRI = {
   'theme/mco-theme.css': 'sha384-3NnxwFCsQtUxhjn1qkcZ8kWMVfCU1wQvygRG4Z5xev3LZYiO0CIT5DmlOYmrH0mn',
-  'core/mco-core.js': 'sha384-Lg1ZYKs0QP/c+2yHsq7uESujpfwptLkhliGBSfiL1ujTp546sMarq5wDVwfu6+Fn',
+  'core/mco-core.js': 'sha384-YBQgnPZhSeirbH7ajuFarV2efwdF557Mc/TWaxk6Ir/y9/INZsBv5MiOEZEnwcQ6',
   'photos/mco-photos.js': 'sha384-hSCdglCTRDvhI6uURav/0deADiDAl+SPXF7WlYJoApm/QQSm1DB4HI5kQalK1Krn',
   'places/mco-places.js': 'sha384-o466EG179AbHeGgIqShv/SOZJey7dpFZmoau7VQ/MndZu2FhUoTjRaHrBVBGnGxz',
   'summary/mco-summary.js': 'sha384-Ddz8IQRrF2NGqAKlZHghk0YqkH8nbk/pEYc5RsZgRAcSDYYgxNx2rK52UcUq2Bk0',
