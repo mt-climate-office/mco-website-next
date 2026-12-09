@@ -20,6 +20,12 @@
 //   - Cooperative gestures: the map never captures page scroll.
 //   - Terrain shading from the kit (MCO.map.addHillshade, AWS Terrain Tiles),
 //     as on the Explorer.
+//   - The NDAWN stations that fill HydroMet cells (kit 1.5.0
+//     MCO.partnerStations) are hollow rings, the family's mark for "no
+//     Mesonet data", with a legend row of their own. Their popup links to
+//     NDAWN. They are not in the table, the colour scale or any count, and
+//     nothing is requested by their IDs. StationMap.astro names them in
+//     text under the table.
 
 import { kit, KIT_SRI, MAPLIBRE_CSS, type KitFile } from '../kit/kit';
 import { stampMT } from '../lib/format';
@@ -41,6 +47,9 @@ const STATE = 'sm-state';
 const NETS = ['agrimet', 'hydromet'] as const;
 const HIT = 'sm-hit';
 const SELECTED = 'sm-selected';
+const PARTNER_SRC = 'sm-partners';
+const PARTNER_HIT = 'sm-partner-hit';
+const CLEAR = 'rgba(0,0,0,0)';
 const RADIUS = ['interpolate', ['linear'], ['zoom'], 4, 4, 7, 5.5, 10, 7.5];
 
 function loadScript(path: KitFile): Promise<void> {
@@ -144,6 +153,16 @@ export async function mount(el: HTMLElement, store: StationStore): Promise<void>
   let selected: string | null = null;
   let popup: any = null;
   let state: unknown | null = null;
+  const partners: any[] = MCO.partnerStations();
+  const partnerById = (id: string) => partners.find((p) => p.station === id);
+  const partnerFeatures = {
+    type: 'FeatureCollection',
+    features: partners.map((p) => ({
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: [p.longitude, p.latitude] },
+      properties: { id: p.station },
+    })),
+  };
 
   // ── Data ──────────────────────────────────────────────────────────────
   function features() {
@@ -187,6 +206,13 @@ export async function mount(el: HTMLElement, store: StationStore): Promise<void>
         paint: MCO.map.markerPaint(net, { radius: RADIUS, fill: ['get', 'color'] }),
       });
     }
+    if (!map.getSource(PARTNER_SRC)) map.addSource(PARTNER_SRC, { type: 'geojson', data: partnerFeatures });
+    if (!map.getLayer('sm-partners')) {
+      map.addLayer({
+        id: 'sm-partners', type: 'circle', source: PARTNER_SRC,
+        paint: MCO.map.stationPaint({ radius: RADIUS, fill: CLEAR, strokeWidth: 2 }),
+      });
+    }
     if (!map.getLayer(SELECTED)) {
       map.addLayer({
         id: SELECTED, type: 'circle', source: SRC,
@@ -195,6 +221,7 @@ export async function mount(el: HTMLElement, store: StationStore): Promise<void>
       });
     }
     if (!map.getLayer(HIT)) map.addLayer({ id: HIT, type: 'circle', source: SRC, paint: MCO.map.hitPaint() });
+    if (!map.getLayer(PARTNER_HIT)) map.addLayer({ id: PARTNER_HIT, type: 'circle', source: PARTNER_SRC, paint: MCO.map.hitPaint() });
   }
 
   map.on('style.load', addLayers);
@@ -219,8 +246,10 @@ export async function mount(el: HTMLElement, store: StationStore): Promise<void>
   // ── Hover and click ───────────────────────────────────────────────────
   const byId = (id: string) => store.stations().find((s) => s.id === id);
   MCO.map.initCursorTooltip(map, {
-    layers: [HIT],
+    layers: [HIT, PARTNER_HIT],
     render: (f: any) => {
+      const p = partnerById(f.properties.id);
+      if (p) return { name: MCO.stationName(p), sub: `${p.partner.network} station`, line: `Data at ${p.partner.network}` };
       const s = byId(f.properties.id);
       return s ? { name: s.name, sub: s.network, line: formatTemp(s.value) } : null;
     },
@@ -259,7 +288,33 @@ export async function mount(el: HTMLElement, store: StationStore): Promise<void>
     return wrap;
   }
 
+  // A partner station's popup: whose it is, and its own network's pages.
+  function partnerBlock(p: any): HTMLElement {
+    const wrap = document.createElement('div');
+    wrap.className = 'sm-popup';
+    wrap.append(MCO.map.popupContent({
+      title: MCO.stationName(p),
+      subtitle: `${p.partner.network} station, ${p.county} County`,
+      facts: [['Run by', p.partner.operator], ['Air temperature', `On ${p.partner.network}’s website`]],
+      actions: MCO.partnerLinks(p).map((l: { label: string; href: string }, i: number) => ({ ...l, primary: i === 0 })),
+    }));
+    return wrap;
+  }
+
   map.on('click', (e: any) => {
+    const ph = map.queryRenderedFeatures(e.point, { layers: [PARTNER_HIT] })[0];
+    const p = ph && partnerById(ph.properties.id);
+    if (p) {
+      popup?.remove();
+      select(null);
+      popup = new maplibregl.Popup({ closeButton: true, maxWidth: '18rem', focusAfterOpen: false })
+        .setLngLat(ph.geometry.coordinates)
+        .setDOMContent(partnerBlock(p))
+        .addTo(map);
+      popup.on('close', () => { popup = null; });
+      MCO.announce?.(`${MCO.stationName(p)}, a ${p.partner.network} station run by ${p.partner.operator}. Its readings are on ${p.partner.network}’s website.`);
+      return;
+    }
     const hits = map.queryRenderedFeatures(e.point, { layers: [HIT] });
     const ids = [...new Set<string>(hits.map((f: any) => f.properties.id))].slice(0, 3);
     const list = ids.map(byId).filter((s): s is MapStation => !!s);
@@ -335,6 +390,19 @@ export async function mount(el: HTMLElement, store: StationStore): Promise<void>
         sw.style.borderColor = 'var(--dot-stroke)';
       }
       li.append(sw, net.shape === 'hollow' ? `${net.label}, ringed` : net.label);
+      nets.append(li);
+    }
+    // The partner stations: an empty ring, as the map draws them.
+    if (partners.length) {
+      const network = partners[0].partner.network;
+      const li = document.createElement('li');
+      const sw = document.createElement('span');
+      sw.className = 'mco-legend-swatch';
+      sw.dataset.shape = 'hollow';
+      sw.setAttribute('aria-hidden', 'true');
+      sw.style.setProperty('--swatch', 'var(--dot-stroke)');
+      sw.style.background = 'transparent';
+      li.append(sw, `${network}, data at ${network}`);
       nets.append(li);
     }
     legend.replaceChildren(title, ramp, ticks, nets);
