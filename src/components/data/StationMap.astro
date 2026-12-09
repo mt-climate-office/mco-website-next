@@ -19,7 +19,11 @@
 //
 // Absent `stations`: no map, no table, a link to the Explorer. Never a
 // made-up figure.
-import type { MapStation } from '../../lib/station-map';
+//
+// `partners` are the NDAWN stations the map draws as empty rings (kit
+// MCO.partnerStations). They are not Mesonet stations, so they are not in
+// the table or its counts; one sentence under the table names them.
+import type { MapStation, PartnerStation } from '../../lib/station-map';
 import { formatTemp, hiddenLines, summarize } from '../../lib/station-map';
 import { isoTime, stampMT } from '../../lib/format';
 import { stationPath } from '../../lib/stations';
@@ -30,9 +34,16 @@ interface Props {
   stations?: MapStation[] | null;
   /** When the snapshot's /latest/ was fetched, epoch ms. */
   fetchedAt?: number;
+  /** Other networks' stations the map also draws (kit MCO.partnerStations). */
+  partners?: PartnerStation[];
 }
 
-const { stations = null, fetchedAt = 0 } = Astro.props;
+const { stations = null, fetchedAt = 0, partners = [] } = Astro.props;
+// "Dooley, Redstone, Dagmar and Froid", from the kit's rows, never typed.
+const names = partners.map((p) => p.name);
+const partnerNames = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0] ?? '';
+const partner = partners[0]?.partner;
+const OPERATORS: Record<string, string> = { NDSU: 'North Dakota State University' };
 const EXPLORER = tool('Mesonet Explorer').href;
 const sum = stations ? summarize(stations, fetchedAt) : null;
 const stampAt = sum?.latestAt ?? fetchedAt;
@@ -51,6 +62,12 @@ const stampAt = sum?.latestAt ?? fetchedAt;
     <p class="stamp sm-hidden" id="sm-hidden">
       {hiddenLines(sum).map((line) => <span>{line}</span>)}
     </p>
+    {partner && (
+      <p class="sm-partners">
+        The empty rings are {partner.network} stations at {partnerNames}.{' '}
+        {OPERATORS[partner.operator] ?? partner.operator} runs them, and their readings are on <a href={partner.homeUrl}>{partner.network}’s website</a>.
+      </p>
+    )}
     <details class="sm-details" data-pagefind-ignore>
       <summary>Air temperature at every station</summary>
       <section class="sm-scroll" aria-labelledby="sm-caption" tabindex="0">
@@ -158,6 +175,7 @@ const stampAt = sum?.latestAt ?? fetchedAt;
 
   .sm-stamp { margin-top: var(--space-4); }
   .sm-hidden span { display: block; }
+  .sm-partners { margin-top: var(--space-2); font-size: var(--fs-sm); color: var(--text-secondary); }
   .sm-hidden:empty { display: none; }
 
   .sm-details { margin-top: var(--space-4); }

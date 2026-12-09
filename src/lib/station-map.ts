@@ -20,6 +20,17 @@ import { reading, type LatestRow, type Station } from './mesonet';
 export const AIR_TEMP_KEYS = ['Air Temperature @ 2 m [°F]', 'Air Temperature @ 8 ft [°F]'] as const;
 
 /** The API elements to request: both heights, by partial match. */
+/**
+ * A kit partner station (MCO.partnerStations, kit 1.5.0): another network's
+ * station that fills a HydroMet cell. Only the fields the homepage reads.
+ */
+export interface PartnerStation {
+  station: string;
+  name: string;
+  county: string;
+  partner: { network: string; operator: string; homeUrl: string };
+}
+
 export const AIR_TEMP_ELEMENTS = ['air_temp'];
 
 /** No report in this long and a station is stale (the Explorer's STALE_MS). */

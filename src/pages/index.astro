@@ -28,9 +28,10 @@ import ToolList from '../components/content/ToolList.astro';
 import { TOOLS, tool } from '../lib/tools';
 import { loadSummary, toNetworkSummary } from '../lib/compliance';
 import { loadHeroSnapshot } from '../lib/photo-snapshot';
+import { loadKitInNode } from '../lib/kit-node';
 import { buildSnapshot, getLatest } from '../lib/mesonet';
 import { getCatalog } from '../lib/stations';
-import { AIR_TEMP_ELEMENTS, joinLatest } from '../lib/station-map';
+import { AIR_TEMP_ELEMENTS, joinLatest, type PartnerStation } from '../lib/station-map';
 import { getNews } from '../lib/news-posts';
 import { newsDate, newsPath } from '../lib/news';
 import { url } from '../lib/paths';
@@ -42,6 +43,10 @@ const [summary, hero, catalog, latest] = await Promise.all([
   buildSnapshot('/latest/ air temperature', () => getLatest({ elements: AIR_TEMP_ELEMENTS, units: 'us' })),
 ]);
 const mapStations = joinLatest(catalog.stations, latest.rows);
+// The NDAWN stations the map draws (kit 1.5.0), named under its table. The
+// same pinned core the hero's build already evaluated; plain objects, since
+// the kit's own cross a realm boundary.
+const partners: PartnerStation[] = JSON.parse(JSON.stringify((await loadKitInNode()).partnerStations()));
 // The three newest public posts (owner, 25 Oct 2026: plan §4.2 puts news
 // on the homepage; DECISIONS D24).
 const news = (await getNews()).slice(0, 3);
@@ -63,7 +68,7 @@ const news = (await getNews()).slice(0, 3);
         </div>
         <ConditionsNow />
       </div>
-      <StationMap stations={mapStations} fetchedAt={latest.fetchedAt} />
+      <StationMap stations={mapStations} fetchedAt={latest.fetchedAt} partners={partners} />
     </div>
   </section>
 
