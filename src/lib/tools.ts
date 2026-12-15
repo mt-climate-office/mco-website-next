@@ -1,8 +1,8 @@
 // The office's public tools. External hosts, so plain URLs (paths.ts is for
 // this site's own routes). The Mesonet tools hang off one origin, as in
-// every other app (HOUSE-STYLE §4); at the gateway cutover change it here.
-// mesonet2 serves the current dashboard at /dash/ and keeps ?s= (checked
-// 24 Nov 2026; on mesonet.climate.umt.edu /dash/ is still the legacy app).
+// every other app (HOUSE-STYLE §4). Since the gateway cutover (15 Dec 2026)
+// mesonet.climate.umt.edu serves the current dashboard at /dash/ and keeps
+// ?s=; mesonet2 serves the same distribution.
 //
 // Descriptions are checked against each tool's own code and copy:
 //   Explorer     mesonet-explorer/app.js REGISTRY, modes latest/hourly/daily
@@ -14,7 +14,7 @@
 //   Snowpack     mco-snowpack-explorer/index.html about panel
 //   D³           mco-drought-dashboard/docs/index.html (BETA pill, indices)
 
-export const MESONET_ORIGIN = 'https://mesonet2.climate.umt.edu';
+export const MESONET_ORIGIN = 'https://mesonet.climate.umt.edu';
 
 export const DASHBOARD = `${MESONET_ORIGIN}/dash/`;
 // Opens one station's photos with ?station=<id> (docs/app.js deep link).

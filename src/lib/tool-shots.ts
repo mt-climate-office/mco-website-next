@@ -49,22 +49,22 @@ export const TOOL_SHOTS = {
   },
   photos: {
     key: 'photos',
-    live: 'https://mesonet2.climate.umt.edu/photos/assets/og-card.jpg',
+    live: 'https://mesonet.climate.umt.edu/photos/assets/og-card.jpg',
     alt: 'The Photo Explorer: the latest west-facing photo from each station camera, tiled across a map of Montana near its station, mostly open prairie under a wide sky.',
   },
   dashboard: {
     key: 'dashboard',
-    live: 'https://mesonet2.climate.umt.edu/dash/og-card.png',
+    live: 'https://mesonet.climate.umt.edu/dash/og-card.png',
     alt: 'The Station Dashboard’s start page: a search box for a station, town, county or ZIP code above a map of Montana with HydroMet and AgriMet stations marked.',
   },
   status: {
     key: 'status',
-    live: 'https://mesonet2.climate.umt.edu/status/assets/og-card.jpg',
+    live: 'https://mesonet.climate.umt.edu/status/assets/og-card.jpg',
     alt: 'Station Status: a map of Montana with each station marked by whether it has reported in the last two hours, and the reporting-status legend at the lower left.',
   },
   build: {
     key: 'build',
-    live: 'https://mesonet2.climate.umt.edu/build/assets/og-card.jpg',
+    live: 'https://mesonet.climate.umt.edu/build/assets/og-card.jpg',
     alt: 'HydroMet Build Status: eastern and central Montana divided into grid cells, each coloured by whether its station is operational, due to be installed in 2027 or still available, with a dot at every station.',
   },
 } as const satisfies Record<string, ToolShot>;

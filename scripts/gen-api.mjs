@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Writes src/lib/mesonet.openapi.d.ts from mesonet2's live OpenAPI spec.
+// Writes src/lib/mesonet.openapi.d.ts from the Mesonet API's live OpenAPI spec.
 // A manual step (`npm run gen:api`), never run in CI: the build should not
 // depend on the live API being up, and a spec change deserves a reviewed diff.
 import { writeFileSync } from 'node:fs';

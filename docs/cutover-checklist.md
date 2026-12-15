@@ -259,6 +259,13 @@ browser with the dashboard's files loading from mesonet2, no errors. Every
 other path above still matches. The two cutovers do not depend on each
 other. Re-run the path comparison on T−1 and before the flip.
 
+**Done 15 Dec 2026.** UM IT pointed `mesonet.climate.umt.edu` at the
+gateway's distribution. Ten paths (API stations, latest, elements,
+`/dash/`, `/explorer/`, `/photos/`, `/status/`, `/maintenance/`, `/umrb/`,
+`/air/`) and the tools' og-cards returned the same status and bytes on both
+hosts. The site now reads and links `mesonet.climate.umt.edu`
+(`API_ORIGIN`, `MESONET_ORIGIN`) on kit 2.0.0.
+
 ### S1. Soft launch to partners — Owner · by Fri 30 Oct · Undo: n/a
 
 Partners get `next.climate.umt.edu` as a preview (D27). Staging pages

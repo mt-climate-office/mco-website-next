@@ -17,7 +17,7 @@ import sharp from 'sharp';
 const VIEWS = {
   'd3-drought': 'https://d3drought.org/',
   snowpack: 'https://snow.climate.umt.edu/?lat=46.9&lng=-109.6&zoom=5.6&theme=light',
-  explorer: 'https://mesonet2.climate.umt.edu/explorer/?lat=46.9&lng=-109.6&zoom=5.9&theme=light',
+  explorer: 'https://mesonet.climate.umt.edu/explorer/?lat=46.9&lng=-109.6&zoom=5.9&theme=light',
 };
 
 const only = process.argv.slice(2);

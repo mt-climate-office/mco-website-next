@@ -5,7 +5,7 @@
 // snippets/head.html, re-vendor anti-flash.inline.js and public/mco-logo.png
 // from the same tag, and run `npm run check:kit`. CI fails on any mismatch.
 
-export const KIT_VERSION = '1.5.0';
+export const KIT_VERSION = '2.0.0';
 
 const KIT_BASE = `https://cdn.jsdelivr.net/gh/mt-climate-office/mco-web-style@${KIT_VERSION}/`;
 
@@ -21,7 +21,7 @@ export const kit = (path: string): string => KIT_BASE + path;
  * search (Base.astro `places`); it fetches its gazetteer from the same tag
  * with an integrity hash it carries, so its own SRI pins the data too.
  * summary/mco-summary.js is the same card's plain-language line (Base.astro
- * `summary`); it fetches from mesonet2 and api.weather.gov, not the tag.
+ * `summary`); it fetches from mesonet and api.weather.gov, not the tag.
  * Palette and map are the homepage station map's, injected only when
  * the map nears the viewport (src/scripts/station-map-island.ts); the state
  * outline is fetched with `integrity` by the same island. The tag's head.html
@@ -33,7 +33,7 @@ export const KIT_SRI = {
   'core/mco-core.js': 'sha384-YBQgnPZhSeirbH7ajuFarV2efwdF557Mc/TWaxk6Ir/y9/INZsBv5MiOEZEnwcQ6',
   'photos/mco-photos.js': 'sha384-hSCdglCTRDvhI6uURav/0deADiDAl+SPXF7WlYJoApm/QQSm1DB4HI5kQalK1Krn',
   'places/mco-places.js': 'sha384-o466EG179AbHeGgIqShv/SOZJey7dpFZmoau7VQ/MndZu2FhUoTjRaHrBVBGnGxz',
-  'summary/mco-summary.js': 'sha384-Ddz8IQRrF2NGqAKlZHghk0YqkH8nbk/pEYc5RsZgRAcSDYYgxNx2rK52UcUq2Bk0',
+  'summary/mco-summary.js': 'sha384-8ocjMj/Q0eG+8OcQvyW3DxSgZ9wAr1M4PJGeU17CrJOYk/GMLGFSryyREjvfb62j',
   'palette/mco-palette.js': 'sha384-mtdhOYFvyU0JAkjqYKGQdb01xBkaJEHn9EKyEXVFQw4TCdz3l0M+T/tYHlHhj6aJ',
   'map/mco-map.js': 'sha384-e0qIyit6dZojkXI677UlnDsT21wfxDYDRH6tisxwamJWoUkFoM+T6A3YgkEs6KtE',
   'map/data/mt_state_simple.geojson': 'sha384-iAefAIf1SkdKze/Jw3NMj5mtk3smh6cr7LGf1gdnEEsij/hJPGEU7BYUUwFArq/o',
