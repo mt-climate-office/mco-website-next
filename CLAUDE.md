@@ -70,7 +70,7 @@ structure; the only ornament is the section-heading tick.
 
 ## Data
 
-API `https://mesonet2.climate.umt.edu/api/v2`, CORS open, **30 s gateway
+API `https://mesonet.climate.umt.edu/api/v2` (mesonet2 serves the same since 15 Dec 2026), CORS open, **30 s gateway
 timeout**. Generate types from `/api/openapi.json`.
 
 - `datetime` and `date_installed` are **epoch milliseconds**.

@@ -67,7 +67,7 @@ export interface CspOptions {
   /**
    * The page has the kit's conditions line (the homepage conditions card).
    * MCO.summary.forStation() reads the station's hourly rows and its
-   * /derived/ppt/ row from mesonet2 (already in connect-src), and the NWS
+   * /derived/ppt/ row from the Mesonet API (already in connect-src), and the NWS
    * forecast for its point from api.weather.gov: /points/{lat},{lon}, then
    * the forecast URL that answer names, which the kit fetches only when it
    * is on api.weather.gov (kit README § CSP notes). connect-src

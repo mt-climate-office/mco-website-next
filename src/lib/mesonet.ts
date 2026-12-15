@@ -1,4 +1,4 @@
-// Typed client for the Montana Mesonet API v2 on mesonet2. Plain fetch, so it
+// Typed client for the Montana Mesonet API v2 on mesonet. Plain fetch, so it
 // runs in Node at build time (Astro frontmatter) and in the browser alike.
 //
 // Deliberately absent:
@@ -14,7 +14,7 @@
 
 import type { operations } from './mesonet.openapi';
 
-export const API_ORIGIN = 'https://mesonet2.climate.umt.edu';
+export const API_ORIGIN = 'https://mesonet.climate.umt.edu';
 export const API_BASE = `${API_ORIGIN}/api/v2`;
 export const OPENAPI_URL = `${API_ORIGIN}/api/openapi.json`;
 
