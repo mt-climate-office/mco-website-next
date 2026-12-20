@@ -9,7 +9,12 @@
 // The network line (rebuild plan §4.3, D10): station count and reporting
 // percentage from the mesonet-compliance summary's build-time snapshot,
 // with its time. The nightly rebuild keeps it fresh; no script.
+//
+// The University of Montana block (HOUSE-STYLE §1, kit 3.0.0): the markup
+// MCO.affiliation() builds, rendered at build time. Its sentence is the
+// kit's MCO.AFFILIATION, read from the pinned, SRI-checked core, never typed.
 import { kit } from '../../kit/kit';
+import { loadKitInNode } from '../../lib/kit-node';
 import { url } from '../../lib/paths';
 import { NAV } from '../../lib/nav';
 import NewsletterSignup from './NewsletterSignup.astro';
@@ -17,6 +22,8 @@ import { loadSummary } from '../../lib/compliance';
 import { count, isoTime, stampMT } from '../../lib/format';
 
 const summary = await loadSummary();
+const { AFFILIATION } = await loadKitInNode();
+if (typeof AFFILIATION !== 'string' || !AFFILIATION) throw new Error('kit: MCO.AFFILIATION missing');
 
 const year = new Date().getFullYear();
 const DATA = [
@@ -44,6 +51,13 @@ const SITE = [
           <p>W.A. Franke College of Forestry &amp; Conservation<br>University of Montana, Missoula, MT 59812</p>
           <p><a href="mailto:state.climatologist@umontana.edu">state.climatologist@umontana.edu</a></p>
         </address>
+        <div class="mco-affiliation">
+          <img class="mco-um-mark is-on-light" src={kit('assets/um-mark-on-light.svg')}
+               alt="University of Montana" width="175" height="32">
+          <img class="mco-um-mark is-on-dark" src={kit('assets/um-mark-on-dark.svg')}
+               alt="University of Montana" width="175" height="32">
+          <p>{AFFILIATION}</p>
+        </div>
       </div>
       <nav class="site-footer-nav" aria-label="Footer: sections">
         <h2 class="site-footer-head">Sections</h2>

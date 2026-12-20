@@ -421,6 +421,10 @@ main :is(.pub-back, .news-back, .station-back, .pub-title, .org-name, .pub-artic
 /* kit-override: the wordmark sits at the start of its column, not centred. */
 .mco-footer.site-footer .mco-wordmark { margin: 0 0 var(--space-5); }
 .site-footer address { font-style: normal; line-height: 1.7; }
+/* kit-override: the UM block sits under the address at the start of its
+   column, not centred, like the wordmark. */
+.mco-footer.site-footer .mco-affiliation { margin-top: var(--space-5); }
+.mco-footer.site-footer .mco-um-mark { margin-inline: 0; }
 .site-footer-head {
   margin-bottom: var(--space-4);
   font-size: var(--fs-base);
