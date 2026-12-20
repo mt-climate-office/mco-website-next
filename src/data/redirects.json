@@ -10,7 +10,8 @@
   "externalHosts": [
     "mt-climate-office.github.io",
     "storymaps.arcgis.com",
-    "data.climate.umt.edu"
+    "data.climate.umt.edu",
+    "forms.cloud.microsoft"
   ],
   "redirects": [
     { "from": "/", "to": "/", "status": 200, "reason": "Homepage.", "source": "sitemap" },
@@ -86,6 +87,7 @@
     { "from": "/research/timescales/", "to": "/research/publications/hoylman-2022-drought-assessment/", "status": 301, "reason": "Highlighted publication (Drought assessment has been outpaced by climate change, Hoylman et al. 2022); now its page in the publications portal.", "source": "sitemap" },
 
     { "from": "/ETo/", "to": "https://mt-climate-office.github.io/ETo/", "status": 301, "reason": "Old short link (redirect_to) to the ETo R package site; kept.", "source": "_pages/redirects/ETo.md" },
+    { "from": "/share/", "to": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=5XxAaNoD_0mvCnJL4NN8nUfbeRtiJFtOmR0Lj2VXdWZURUVVNUpCSkc4Wkw5NEFXOVFXQ002UzZZWi4u", "status": 301, "reason": "Short link (redirect_to, added 30 Nov 2026) to the office's sharing form. The printed QR code points here (docs/share-qr/), so it must keep working.", "source": "_pages/redirects/share.md" },
     { "from": "/cskt-air-quality/", "to": "https://mt-climate-office.github.io/cskt-air-quality/", "status": 301, "reason": "Old short link (redirect_to); kept.", "source": "_pages/redirects/air-quality.md" },
     { "from": "/cskt/", "to": "https://storymaps.arcgis.com/collections/85aaf25d345942b2968a21ac3afc386b", "status": 301, "reason": "Old short link (redirect_to) to the CSKT story map collection; kept.", "source": "_pages/redirects/cskt-story-map.md" },
     { "from": "/usdm-archive/", "to": "https://mt-climate-office.github.io/usdm-archive/", "status": 301, "reason": "Old short link (redirect_to); kept. That site forwards on to the Sustainable FSA USDM viewer.", "source": "_pages/redirects/drought.md" },
